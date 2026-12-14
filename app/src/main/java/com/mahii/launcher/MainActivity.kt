@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
                             quickShortcuts = quickShortcuts,
                             isDefaultLauncher = isDefaultLauncher,
                             onSetDefaultLauncher = {
-                                val intent = DefaultLauncherHelper.createSetDefaultLauncherIntent(this)
+                                val intent = DefaultLauncherHelper.createSetDefaultLauncherIntent(this@MainActivity)
                                 defaultLauncherResult.launch(intent)
                             },
                             onOpenDrawer = viewModel::openDrawer,
