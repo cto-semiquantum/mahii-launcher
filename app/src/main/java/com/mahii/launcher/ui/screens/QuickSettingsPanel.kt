@@ -26,10 +26,12 @@ import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
 import androidx.compose.material.icons.rounded.FlashlightOn
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SignalCellularAlt
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Icon
@@ -43,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +61,9 @@ import com.mahii.launcher.ui.theme.MidnightBlack
 import com.mahii.launcher.ui.theme.NeonViolet
 import com.mahii.launcher.ui.theme.TextPrimary
 import com.mahii.launcher.ui.theme.TextSecondary
+import com.mahii.launcher.util.AppUpdater
 import com.mahii.launcher.util.BatteryStatus
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -87,6 +92,8 @@ fun QuickSettingsPanel(
     }
     var brightnessLevel by remember { mutableFloatStateOf(0.7f) }
     var torchOn by remember { mutableStateOf(false) }
+    var updateStatus by remember { mutableStateOf("Tap to check") }
+    val scope = rememberCoroutineScope()
 
     Column(
         modifier = modifier
@@ -173,6 +180,36 @@ fun QuickSettingsPanel(
                 subtitle = "Sound",
                 active = false,
                 onClick = { context.startActivity(Intent(Settings.ACTION_SOUND_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            QuickTile(
+                icon = Icons.Rounded.Home,
+                title = "Switch Launcher",
+                subtitle = "1-tap default",
+                active = false,
+                onClick = { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+                modifier = Modifier.weight(1f)
+            )
+            QuickTile(
+                icon = Icons.Rounded.SystemUpdate,
+                title = "MAHII Update",
+                subtitle = updateStatus,
+                active = false,
+                onClick = {
+                    updateStatus = "Checking..."
+                    scope.launch {
+                        val res = AppUpdater.checkForUpdate(context)
+                        if (res.hasUpdate && res.apkUrl != null) {
+                            updateStatus = "v${res.latestVersion} downloading"
+                            AppUpdater.downloadAndInstall(context, res.apkUrl, res.latestVersion)
+                        } else {
+                            updateStatus = "Up to date (v${res.latestVersion})"
+                        }
+                    }
+                },
                 modifier = Modifier.weight(1f)
             )
         }
