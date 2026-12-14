@@ -8,18 +8,18 @@ private val MahiiDarkColorScheme = darkColorScheme(
     primary = NeonViolet,
     onPrimary = MidnightBlack,
     primaryContainer = DeepPurpleAccent,
-    onPrimaryContainer = PaleLilac,
-    secondary = SoftLavender,
+    onPrimaryContainer = LavenderHighlight,
+    secondary = LavenderHighlight,
     onSecondary = MidnightBlack,
     secondaryContainer = ElevatedPlum,
     onSecondaryContainer = TextPrimary,
     background = MidnightBlack,
     onBackground = TextPrimary,
-    surface = DeepObsidian,
+    surface = DeepPurple,
     onSurface = TextPrimary,
-    surfaceVariant = DarkPlumSurface,
+    surfaceVariant = ElevatedPlum,
     onSurfaceVariant = TextSecondary,
-    outline = OutlinePurple
+    outline = GlassBorder
 )
 
 @Composable
