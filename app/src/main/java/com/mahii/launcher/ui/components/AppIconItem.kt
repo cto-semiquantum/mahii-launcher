@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.mahii.launcher.model.AppInfo
+import com.mahii.launcher.util.AppIconCache
 
 @Composable
 fun AppIconItem(
@@ -32,7 +33,7 @@ fun AppIconItem(
     modifier: Modifier = Modifier
 ) {
     val iconBitmap = remember(app.packageName, app.activityName) {
-        app.icon.toBitmap(width = 128, height = 128, config = Bitmap.Config.ARGB_8888).asImageBitmap()
+        AppIconCache.getOrLoad("${app.packageName}/${app.activityName}", app.icon)
     }
 
     Column(
